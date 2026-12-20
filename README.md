@@ -20,6 +20,15 @@ Provide liquidity on Robinhood Chain without linking your positions to your wall
 
 Liquidity provision on a public chain is open by default: anyone can look up a wallet, see every position it has opened and
 copy its strategy. Qubrix changes that default. You deposit into a shielded pool, and from then on every action is
+authorised by a zero-knowledge proof instead of by your wallet. The positions still live on Uniswap V3 and earn real
+trading fees, but the contract owns them and nothing on chain links them to you.
+
+Qubrix is non-custodial. A smart contract holds the assets and only a proof made with your keys can spend them. Your keys
+are made in your browser and are never sent anywhere. The contract has no upgrade path, and its owner can pause deposits
+and set limits but cannot take funds or block an exit.
+
+> Qubrix is experimental software and has not been audited by an outside firm. Mainnet runs a guarded launch with a deposit
+> limit and a TVL limit per token.
 
 ## How Qubrix works
 
@@ -34,3 +43,16 @@ copy its strategy. Qubrix changes that default. You deposit into a shielded pool
 
 Qubrix runs on Robinhood Chain mainnet (4663). The `ShieldedPool` is at
 [`0xb09282Fb7ba57811299096c022d69764f149022d`](https://robinhoodchain.blockscout.com/address/0xb09282Fb7ba57811299096c022d69764f149022d).
+
+## Repositories
+
+The app itself is not public. These repositories hold everything that you can read, run and check.
+
+| Repository | What it holds |
+| :--- | :--- |
+| [contracts](https://github.com/Qubrix-apps/contracts) | The pool and the two verifiers, their artifacts and a script that rebuilds the bytecode and compares it with the chain |
+| [circuits](https://github.com/Qubrix-apps/circuits) | The Circom circuits, the ceremony keys and a check that the keys are inside the verifiers |
+| [docs](https://github.com/Qubrix-apps/docs) | How each part of Qubrix works, and what stays private |
+| [interfaces](https://github.com/Qubrix-apps/interfaces) | The ABI and the contract addresses, as JSON and typed constants |
+| [verify](https://github.com/Qubrix-apps/verify) | Checks that an address runs the Qubrix contracts |
+| [api](https://github.com/Qubrix-apps/api) | The public read API: pools, liquidity, pool facts and health |
