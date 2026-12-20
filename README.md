@@ -41,8 +41,17 @@ and set limits but cannot take funds or block an exit.
 | Withdraw | Notes become public tokens again, at any address you choose |
 | Platform fee | 10% of the trading fees you collect, nothing on the principal. It is fixed in the contract |
 
-Qubrix runs on Robinhood Chain mainnet (4663). The `ShieldedPool` is at
-[`0xb09282Fb7ba57811299096c022d69764f149022d`](https://robinhoodchain.blockscout.com/address/0xb09282Fb7ba57811299096c022d69764f149022d).
+Qubrix runs on Robinhood Chain mainnet (4663).
+
+## Launch limits
+
+| Token | Per deposit | TVL limit |
+| :--- | ---: | ---: |
+| WETH | 1 | 10 |
+| USDG | 1,000 | 10,000 |
+
+These are the values read from the chain when the repositories were prepared. The owner of the contract can change them at
+any time, and `0` means no limit. [What the owner can and cannot do](https://github.com/Qubrix-apps/contracts#what-the-owner-can-do)
 
 ## Repositories
 
@@ -56,3 +65,13 @@ The app itself is not public. These repositories hold everything that you can re
 | [interfaces](https://github.com/Qubrix-apps/interfaces) | The ABI and the contract addresses, as JSON and typed constants |
 | [verify](https://github.com/Qubrix-apps/verify) | Checks that an address runs the Qubrix contracts |
 | [api](https://github.com/Qubrix-apps/api) | The public read API: pools, liquidity, pool facts and health |
+
+## Contracts on Robinhood Chain
+
+| Contract | Address |
+| --- | --- |
+| ShieldedPool, the pool | [`0xb09282Fb7ba57811299096c022d69764f149022d`](https://robinhoodchain.blockscout.com/address/0xb09282Fb7ba57811299096c022d69764f149022d) |
+| SpendVerifier, Groth16 verifier of the `spend` circuit | [`0x89a0a54BEE97Dc19b3c66c91FE5325a0252f923C`](https://robinhoodchain.blockscout.com/address/0x89a0a54BEE97Dc19b3c66c91FE5325a0252f923C) |
+| PositionVerifier, Groth16 verifier of the `position` circuit | [`0xD4e5386c08e9283072433148b7AAE9a36b0521bE`](https://robinhoodchain.blockscout.com/address/0xD4e5386c08e9283072433148b7AAE9a36b0521bE) |
+
+All addresses: [Robinhood Chain](https://github.com/Qubrix-apps/interfaces/blob/main/deployments/4663.json) · `git clone https://github.com/Qubrix-apps/contracts && cd contracts && npm ci && node scripts/reproduce.mjs --rpc` rebuilds each one and compares it with its chain.
